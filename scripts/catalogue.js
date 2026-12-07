@@ -3,7 +3,9 @@
  * cible   : sélecteurs CSS essayés dans l'ordre (le premier élément visible est montré).
  * prep    : ce qu'il faut ouvrir avant de chercher la cible ("controls:tokens", "sidebar:chat"…).
  * module  : le repère n'apparaît que si ce module est actif.
- * gm      : réservé au Gardien.
+ * gm      : réservé au Gardien / MJ.
+ * sys     : "coc7" ou "dnd5e" : le repère n'apparaît que dans ce système de jeu.
+ * Dans un monde D&D 5e, « Gardien » devient « MJ » et « investigateur » devient « aventurier » à l'affichage.
  * action  : "fiche" ouvre la fiche du personnage du joueur au lieu de montrer un bouton.
  * Sans cible : simple astuce affichée au centre de l'écran.
  */
@@ -18,7 +20,7 @@ export const CATALOGUE = [
     texte: "La zone de saisie en bas du chat. Entrée pour envoyer. « /r 1d100 » lance un dé à la main.", cible: ["#chat-message", "textarea[name='content']", ".chat-form textarea"], prep: ["sidebar:chat"] },
   { id: "modejet", cat: "Foundry", titre: "Jet public, privé ou caché", mots: "mode jet privé public secret caché gardien aveugle visibilité",
     texte: "Choisis ici qui voit ton prochain jet : tout le monde, toi et le Gardien, ou le Gardien seul.", cible: ["#roll-privacy", ".roll-privacy", "select[name='rollMode']", "[data-action='rollMode']", ".chat-control-icon"], prep: ["sidebar:chat"] },
-  { id: "pousser", cat: "Foundry", titre: "Pousser un jet ou dépenser de la Chance", mots: "pousser relancer chance dépenser points échec carte jet",
+  { id: "pousser", cat: "Foundry", sys: "coc7", titre: "Pousser un jet ou dépenser de la Chance", mots: "pousser relancer chance dépenser points échec carte jet",
     texte: "Après un jet raté, la carte du jet dans le chat propose « Pousser » ou « Dépenser de la Chance » (si tu en as assez). Le Gardien te dira les conséquences avant que tu pousses.", cible: ["#chat-log", ".chat-log", "#chat .chat-scroll"], prep: ["sidebar:chat"] },
   { id: "journaux", cat: "Foundry", titre: "Les journaux", mots: "journal journaux notes documents carnet aides jeu lire wiki handout",
     texte: "L'onglet des journaux : ton carnet de bord, les aides de jeu que le Gardien t'a remises et le wiki des joueurs.", cible: onglet("journal") },
@@ -71,13 +73,41 @@ export const CATALOGUE = [
   { id: "aides", cat: "Campagne", module: "distribution-aides-de-jeu", titre: "Retrouver une aide de jeu", mots: "aide jeu document lettre télégramme photo reçu ranger retrouver",
     texte: "Les aides de jeu que tu as rangées sont dans ton journal de bord, onglet des journaux.", cible: onglet("journal") },
 
+  /* ---------- D&D 5e (Le Cercle de Pierre, Aventures en Faerûn) ---------- */
+  { id: "d-avantage", cat: "Foundry", sys: "dnd5e", titre: "Jet avec avantage ou désavantage", mots: "avantage désavantage jet dés d20 deux dés maj ctrl",
+    texte: "Clique sur une compétence ou une attaque de ta fiche : la fenêtre du jet propose « Avantage », « Normal » et « Désavantage ». Raccourci : Maj+clic pour l'avantage, Ctrl+clic pour le désavantage.", action: "fiche", cible: onglet("actors") },
+  { id: "d-sorts", cat: "Foundry", sys: "dnd5e", titre: "Mes sorts et emplacements", mots: "sorts sort magie emplacements niveau lancer grimoire préparés",
+    texte: "Ta fiche s'ouvre : l'onglet des sorts liste tes sorts par niveau et les emplacements qu'il te reste. Clique sur un sort pour le lancer.", action: "fiche", cible: onglet("actors") },
+  { id: "d-repos", cat: "Foundry", sys: "dnd5e", titre: "Repos court ou long", mots: "repos court long dormir récupérer dés de vie pv points de vie",
+    texte: "Ta fiche s'ouvre : les boutons de repos court et de repos long sont en haut de la fiche. Attends l'accord du MJ avant de te reposer.", action: "fiche", cible: onglet("actors") },
+  { id: "d-pv", cat: "Foundry", sys: "dnd5e", titre: "Mes points de vie", mots: "points vie pv blessé soigner dégâts temporaires jets contre la mort",
+    texte: "Ta fiche s'ouvre : les points de vie (et les points de vie temporaires) sont en haut. À 0 PV, ce sont les jets contre la mort.", action: "fiche", cible: onglet("actors") },
+  { id: "d-inventaire", cat: "Foundry", sys: "dnd5e", titre: "Mon inventaire et mon argent", mots: "inventaire sac équipement objets argent pièces or po pa pc butin",
+    texte: "Ta fiche s'ouvre : l'onglet de l'inventaire montre ton équipement, ton argent et ta charge.", action: "fiche", cible: onglet("actors") },
+  { id: "d-accueil", cat: "Campagne", sys: "dnd5e", module: "dnd5e-accueil-cercle-de-pierre", titre: "L'écran d'accueil", mots: "accueil écran compagnons cartes compagnie groupe carte région œil",
+    texte: "L'écran d'accueil : tes compagnons, les cartes partagées (un clic fait un ping que tout le monde voit) et les nouvelles de la campagne.", cible: outil("dnd5e-accueil-cercle-de-pierre-bouton"), prep: ["controls:tokens"] },
+  { id: "d-resumes", cat: "Campagne", sys: "dnd5e", module: "resume-hebdo", titre: "Les résumés des séances", mots: "résumé résumés séance précédente dernière fois rappel souvenir oublié histoire",
+    texte: "Les résumés des séances déjà jouées, pour te rafraîchir la mémoire. Tu peux aussi demander à l'onglet « Je me souviens… ».", cible: outil("resumeHebdo"), prep: ["controls:tokens"] },
+  { id: "d-calendrier", cat: "Campagne", sys: "dnd5e", module: "wgtgm-mini-calendar", titre: "La date du jour (calendrier)", mots: "date jour calendrier quand heure aujourd'hui lune",
+    texte: "Le petit calendrier affiche la date et l'heure dans le monde de la campagne.", cible: outil("miniCalendar"), prep: ["controls:tokens"] },
+  { id: "d-aides", cat: "Campagne", sys: "dnd5e", module: "distribution-aides-fantasy", titre: "Retrouver une aide de jeu", mots: "aide jeu parchemin lettre carte document reçu ranger retrouver",
+    texte: "Les parchemins que tu as rangés sont dans ton journal de bord, onglet des journaux.", cible: onglet("journal") },
+  { id: "d-butin", cat: "Campagne", sys: "dnd5e", module: "item-piles", titre: "Ramasser un butin ou commercer", mots: "butin coffre ramasser marchand acheter vendre commerce échanger",
+    texte: "Double-clique sur un coffre ou un marchand posé sur la carte : une fenêtre s'ouvre pour prendre les objets ou commercer." },
+  { id: "d-regles", cat: "Foundry", sys: "dnd5e", titre: "Lire les règles (AideDD)", mots: "règles livre srd aidedd lire états conditions combat actions",
+    texte: "Les règles de 2014 sont dans l'onglet des journaux, dossier « Règles (SRD-AideDD) ». Tu peux aussi poser ta question à l'onglet « Règles » de l'assistant.", cible: onglet("journal") },
+
   /* ---------- Gardien ---------- */
   { id: "g-aides", cat: "Gardien", gm: true, module: "distribution-aides-de-jeu", titre: "Remettre une aide de jeu", mots: "remettre distribuer aide jeu handout",
     texte: "Remettre une aide de jeu aux joueurs.", cible: outil("distributionAides"), prep: ["controls:tokens"] },
   { id: "g-conv", cat: "Gardien", gm: true, module: "conversations-pnj", titre: "Conversation (portraits des PNJ)", mots: "conversation portraits pnj dialogue",
     texte: "Afficher les portraits des PNJ d'une conversation.", cible: outil("conversationsPnj"), prep: ["controls:tokens"] },
-  { id: "g-bascule", cat: "Gardien", gm: true, module: "coc7-bascule-epoque", titre: "Bascule d'époque", mots: "bascule époque 1933 2026",
+  { id: "g-bascule", cat: "Gardien", gm: true, sys: "coc7", module: "coc7-bascule-epoque", titre: "Bascule d'époque", mots: "bascule époque 1933 2026",
     texte: "Basculer la table entre 1933 et 2026.", cible: outil("basculeEpoque"), prep: ["controls:tokens"] },
   { id: "g-suivi", cat: "Gardien", gm: true, module: "coc7-suivi-groupe", titre: "Suivi du groupe", mots: "suivi groupe santé pv san",
-    texte: "Le suivi du groupe.", cible: outil("csgSuivi"), prep: ["controls:tokens"] }
+    texte: "Le suivi du groupe.", cible: outil("csgSuivi"), prep: ["controls:tokens"] },
+  { id: "g-regie", cat: "Gardien", gm: true, module: "regie-gardien", titre: "La régie", mots: "régie conducteur séance scènes ambiances fils groupe tables rencontres",
+    texte: "Ouvre la régie : conducteur de séance, ambiances, tableau du groupe.", cible: outil("regie-gardien"), prep: ["controls:tokens"] },
+  { id: "g-aides-f", cat: "Gardien", gm: true, sys: "dnd5e", module: "distribution-aides-fantasy", titre: "Remettre un parchemin", mots: "remettre distribuer aide jeu parchemin handout",
+    texte: "Remettre une aide de jeu (parchemin scellé) aux joueurs.", cible: outil("distributionAides"), prep: ["controls:tokens"] }
 ];

@@ -222,3 +222,45 @@
 /* un frisson rapide toutes les 14 secondes environ */
 @keyframes ai-frisson { 0%, 90%, 100% { rotate: 0deg; } 91% { rotate: -7deg; } 92.5% { rotate: 6deg; } 94% { rotate: -4deg; } 95.5% { rotate: 2deg; } 97% { rotate: 0deg; } }
 @media (prefers-reduced-motion: reduce) { #ai-bouton > *, #ai-bouton { animation: none !important; } }
+
+/* ---------- D&D 5e (grimoire : nuit violette, or et parchemin) ---------- */
+@font-face { font-family: "AI Cinzel"; src: url("../fonts/cinzel-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "AI Cinzel"; src: url("../fonts/cinzel-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+.assistant-investigateur.ai-dnd5e {
+  --ai-or: #c9a24a; --ai-or-clair: #f0d28a; --ai-nuit: #17122a; --ai-nuit2: #241b3d; --ai-lilas: #cbb8f0; --ai-papier: #f1e6cc; --ai-encre: #2a1d10;
+  background: var(--ai-nuit); border: 1px solid var(--ai-or); border-radius: 6px; color: #ece4f7; font-family: "AI Garamond", Georgia, serif;
+  box-shadow: 0 0 0 3px var(--ai-nuit), 0 0 0 4px rgba(201,162,74,.5), 0 14px 40px rgba(0,0,0,.75);
+}
+.assistant-investigateur.ai-dnd5e .window-header { background: linear-gradient(180deg, #2e2350, #1b1530); border-bottom: 2px solid var(--ai-or); color: var(--ai-or-clair); font-family: "AI Cinzel", Georgia, serif; font-weight: 700; letter-spacing: .04em; }
+.assistant-investigateur.ai-dnd5e .window-header button, .assistant-investigateur.ai-dnd5e .window-header i { color: var(--ai-or-clair); }
+.assistant-investigateur.ai-dnd5e .window-content { background: var(--ai-nuit) radial-gradient(ellipse at top, #2a2046, var(--ai-nuit) 70%); color: #ece4f7; }
+.assistant-investigateur.ai-dnd5e .ai-root { gap: 10px; padding: 12px 14px; }
+.assistant-investigateur.ai-dnd5e .ai-intro { font-style: italic; font-size: 15px; color: #ddd0f2; opacity: 1; text-align: center; padding: 0 12% 8px; margin: 0 4%;
+  border-bottom: 1px solid rgba(201, 162, 74, .7); }
+.assistant-investigateur.ai-dnd5e .ai-onglets { gap: 6px; border-bottom: 2px solid var(--ai-or); padding: 0 4px; }
+.assistant-investigateur.ai-dnd5e .ai-onglets button { background: var(--ai-nuit2); color: var(--ai-lilas); border: 1px solid #4a3c70; border-bottom: 0; border-radius: 6px 6px 0 0; font-family: "AI Cinzel", Georgia, serif; font-size: 11px; letter-spacing: 0; white-space: nowrap; overflow: hidden; padding: 4px 4px; opacity: 1; }
+.assistant-investigateur.ai-dnd5e .ai-onglets button:hover { color: var(--ai-or-clair); }
+.assistant-investigateur.ai-dnd5e .ai-onglets button.on { background: var(--ai-papier); color: var(--ai-encre); border-color: var(--ai-or); box-shadow: none; }
+.assistant-investigateur.ai-dnd5e .ai-q, .assistant-investigateur.ai-dnd5e .ai-saisie textarea { background: var(--ai-papier); color: var(--ai-encre); border: 1px solid var(--ai-or); border-radius: 3px; font-family: "AI Garamond", Georgia, serif; font-size: 15px; }
+.assistant-investigateur.ai-dnd5e .ai-q::placeholder, .assistant-investigateur.ai-dnd5e .ai-saisie textarea::placeholder { color: #6e5a3c; }
+.assistant-investigateur.ai-dnd5e .ai-liste li.ai-cat { display: flex; align-items: center; gap: 10px; color: var(--ai-or-clair); font-family: "AI Cinzel", Georgia, serif; font-size: 12px; letter-spacing: .14em; }
+.assistant-investigateur.ai-dnd5e .ai-liste li.ai-cat::before, .assistant-investigateur.ai-dnd5e .ai-liste li.ai-cat::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--ai-or)); }
+.assistant-investigateur.ai-dnd5e .ai-liste li.ai-cat::after { background: linear-gradient(90deg, var(--ai-or), transparent); }
+.assistant-investigateur.ai-dnd5e .ai-item { background: linear-gradient(180deg, #f4ead2, #e6d6b0); color: var(--ai-encre); border: 0; border-left: 4px solid #7a5fc0; border-radius: 3px; box-shadow: 0 2px 6px rgba(0,0,0,.45); }
+.assistant-investigateur.ai-dnd5e .ai-item:hover { box-shadow: 0 4px 10px rgba(0,0,0,.55), 0 0 0 1px var(--ai-or); background: linear-gradient(180deg, #fbf3de, #efe1bd); }
+.assistant-investigateur.ai-dnd5e .ai-item b { font-family: "AI Cinzel", Georgia, serif; font-weight: 700; font-size: 14px; color: var(--ai-encre); }
+.assistant-investigateur.ai-dnd5e .ai-item span { font-size: 14px; opacity: 1; color: #4e3d28; }
+.assistant-investigateur.ai-dnd5e .ai-sup { background: #3a2d5c; color: var(--ai-or-clair); border: 1px solid #5a4890; }
+.assistant-investigateur.ai-dnd5e .ai-rien { color: #d8cbee; font-size: 15px; }
+.assistant-investigateur.ai-dnd5e .ai-pied button, .assistant-investigateur.ai-dnd5e .ai-comme button, .assistant-investigateur.ai-dnd5e .ai-saisie button {
+  background: linear-gradient(180deg, #e2c068, #b8913c); color: #1e1408; border: 1px solid #7a5c20; font-family: "AI Cinzel", Georgia, serif; font-weight: 700; }
+.assistant-investigateur.ai-dnd5e .ai-pied button:hover, .assistant-investigateur.ai-dnd5e .ai-comme button:hover, .assistant-investigateur.ai-dnd5e .ai-saisie button:hover { filter: brightness(1.1); }
+.assistant-investigateur.ai-dnd5e .ai-comme { color: #d8cbee; font-size: 14px; flex-wrap: wrap; }
+.assistant-investigateur.ai-dnd5e .ai-comme select { background: var(--ai-papier); color: var(--ai-encre); border: 1px solid var(--ai-or); }
+.assistant-investigateur.ai-dnd5e .ai-comme select option { background: var(--ai-papier); color: var(--ai-encre); }
+.assistant-investigateur.ai-dnd5e .ai-q-fil { background: rgba(122, 95, 192, .35); border: 1px solid #7a5fc0; color: #f3edfb; font-size: 14px; }
+.assistant-investigateur.ai-dnd5e .ai-r-fil { background: var(--ai-papier); color: var(--ai-encre); border: 1px solid var(--ai-or); font-size: 15px; }
+.assistant-investigateur.ai-dnd5e .ai-r-fil.erreur { background: #f2d9cf; color: #7a2018; }
+.assistant-investigateur.ai-dnd5e .ai-sources button { background: rgba(122, 95, 192, .12); color: #3a2a66; border: 1px solid #7a5fc0; }
+.assistant-investigateur.ai-dnd5e .ai-liste, .assistant-investigateur.ai-dnd5e .ai-fil { scrollbar-color: var(--ai-or) transparent; padding: 2px 4px 4px 2px; }
+#ai-bouton.ai-dnd5e:not(.image) { color: #f0d28a; background: radial-gradient(circle at 35% 30%, #6b56a8, #3a2d5c 60%, #1b1530); border-color: #c9a24a; }
