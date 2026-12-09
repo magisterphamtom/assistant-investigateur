@@ -2,7 +2,7 @@
   "id": "assistant-investigateur",
   "title": "Assistant de l'investigateur (CoC7) / de l'aventurier (D&D 5e)",
   "description": "Un assistant pour les joueurs : on tape ce qu'on cherche (« message au Gardien », « résumés », « volume de la musique »…) et une flèche clignotante montre le bouton à l'écran, avec une explication. Le Gardien peut ajouter ses propres repères en désignant un élément de l'interface. Dans un monde D&D 5e, il devient l'« Assistant de l'aventurier » : repères D&D, règles de 2014 (journaux AideDD puis SRD du système) et mémoire de campagne tirée des résumés de séance.",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "authors": [
     {
       "name": "magisterphamtom",

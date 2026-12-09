@@ -23,3 +23,6 @@
 - Résumés texte du Cercle de Pierre (séances 101 à 109) écrits à partir des infographies, posés dans `worlds/dans-le-maelstrom-dassignes/resume/`.
 - Tests FoundyTest : `s-assistant-dnd.mjs` (23 ✅, Ollama simulé), `s-assistant-coc.mjs` (non-régression CoC, 6 ✅).
 - À faire : créer le dépôt GitHub privé `magisterphamtom/assistant-investigateur` ; tester avec le vrai Ollama dans le Cercle de Pierre ; Faerûn n'a pas encore de résumés texte.
+
+## v0.6.1 (09/12/2026, branche `resumes-caches`)
+- Les résumés que le Gardien cache aux joueurs dans coc7-resume-epoques (bouton « Cacher aux joueurs », réglage `hidden`, ou `"cache": true` dans index.json) ne servent plus à la mémoire des joueurs. Le Gardien (« tout ») les garde.
