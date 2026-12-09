@@ -161,7 +161,11 @@ export async function sources(user, mode = "memoire") {
   try {
     const base = `worlds/${game.world.id}/resume`;
     const idx = await (await fetch(foundry.utils.getRoute(`${base}/index.json`), { cache: "no-store" })).json();
+    // Résumés cachés aux joueurs par le Gardien (coc7-resume-epoques ≥ 1.4 : réglage « hidden » ou "cache": true dans index.json).
+    let caches = {}; try { caches = game.settings.get("coc7-resume-epoques", "hidden") ?? {}; } catch (err) { /* module absent */ }
+    const estCache = (r) => { const era = String(r.epoque ?? "").trim() === "1933" ? "1933" : "modern"; const v = caches[`${era}:${Number(r.session) || `${base}/${r.fichier}`}`]; return v === undefined ? r.cache === true : !!v; };
     for (const r of idx.resumes ?? []) {
+      if (!tout && estCache(r)) continue;
       const nom = String(r.fichier ?? "").replace(/\.[a-z0-9]+$/i, "");
       for (const ext of ["md", "txt"]) {
         const res = await fetch(foundry.utils.getRoute(`${base}/${nom}.${ext}`), { cache: "no-store" });
