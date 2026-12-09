@@ -1,3 +1,5 @@
+<p align="center"><img src=".github/banner.png" alt="Assistant de l'investigateur" width="100%"></p>
+
 # Assistant de l'investigateur
 
 Module Foundry VTT (v13 / v14) pour la campagne *Par-delà les Montagnes Hallucinées* (CoC7) et pour les campagnes D&D 5e *Le Cercle de Pierre* et *Aventures en Faerûn*.
